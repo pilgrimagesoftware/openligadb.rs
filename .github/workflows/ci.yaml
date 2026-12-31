@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   ci:
-    uses: pilgrimagesoftware/github-actions/.github/workflows/rust-ci.yaml@master
+    uses: pilgrimagesoftware/github-actions/.github/workflows/rust-ci.yaml@81ec97e9cfea91553587c0fe3839d11b0e00050c # master
     with:
       test-args: "--all-features --workspace"
       no-default-features-test: true
@@ -22,10 +22,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install Rust
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
         with:
           targets: wasm32-wasip2
 
