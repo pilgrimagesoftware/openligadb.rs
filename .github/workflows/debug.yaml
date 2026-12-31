@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Dump GitHub context
         env:
           GITHUB_CONTEXT: ${{ toJson(github) }}
@@ -47,13 +47,15 @@ jobs:
       - name: Get current date
         id: getbuilddate
         run: |
-             echo "::set-output name=date::$(date -u)"
-             echo "::set-output name=isodate::$(date -u '+%Y-%m-%dT%H:%M:%S')"
-             echo "::set-output name=tagdate::$(date -u '+%Y%m%d%H%M%S')"
-             echo "::set-output name=timestamp::$(date -u '+%s')"
+             {
+               echo "date=$(date -u)"
+               echo "isodate=$(date -u '+%Y-%m-%dT%H:%M:%S')"
+               echo "tagdate=$(date -u '+%Y%m%d%H%M%S')"
+               echo "timestamp=$(date -u '+%s')"
+             } >> "$GITHUB_OUTPUT"
       - name: 'Get Previous tag'
         id: previoustag
-        uses: actions-ecosystem/action-get-latest-tag@v1
+        uses: actions-ecosystem/action-get-latest-tag@b7c32daec3395a9616f88548363a42652b22d435 # v1.6.0
         with:
           semver_only: true
           initial_version: v0.0.0
