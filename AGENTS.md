@@ -25,9 +25,9 @@ The crate is published to [crates.io](https://crates.io/crates/openligadb) and d
 - Feature branches are cut from `develop` and merged back via pull request.
 - `master` tracks released, published versions; nothing is committed here directly.
 - Releases are automated via `git-cliff` and Conventional Commits — see
-  [RELEASING.md](RELEASING.md). **Squash-merging a PR must preserve the original commit's
-  Conventional Commits type/breaking marker** (`gh pr merge <n> --squash --subject "feat!:
-  ..."`), or the release automation silently under-bumps the version.
+  [RELEASING.md](RELEASING.md). **Merge every PR with a merge commit
+  (`gh pr merge <n> --merge`); never squash**, or the release automation loses commit types and
+  silently under-bumps the version.
 
 ## Coding Conventions
 

@@ -1,5 +1,5 @@
 
-## [1.0.0] - 2026-07-21
+## [1.0.0] - 2027-01-01
 
 
 ### Added
@@ -19,6 +19,8 @@
 - Regenerate CHANGELOG.md from full tag history via git-cliff
 
 - Use idiomatic module doc comment
+
+- Require merge commits, never squash
 
 
 ### Fixed
